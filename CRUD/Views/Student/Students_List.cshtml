@@ -1,0 +1,46 @@
+﻿@using System.Data
+@model DataTable
+
+<div class="row">
+    <h1>Students List</h1>    
+</div>
+
+<section class="section">
+    <div class="row">        
+        <div class="col-lg-12 text-end my-3">
+            <a class="btn btn-primary" asp-controller="Student" asp-action="StudentAddEdit">
+                + Students
+            </a>
+        </div>
+        <div class="col-lg-12">            
+             <table class="table datatable table-striped table-bordered">
+                 <thead>
+                     <tr>
+                         <th>Name</th>
+                         <th>Email</th>      
+                         <th>Age</th>
+                         <th colspan="2" class="text-center">Actions</th>
+                     </tr>
+                 </thead>
+                 <tbody>
+                     @foreach (DataRow row in Model.Rows)
+                     {
+                         <tr>
+                             <td>@row["Name"]</td>                                  
+                             <td>@row["Email"]</td>                                
+                             <td>@row["Age"]</td>
+
+                             <td>
+                                 <a asp-controller="Student" asp-action="Delete" asp-route-StudentID="@row["StudentID"]" class="btn btn-danger" onclick="return confirm('Are you sure you want to Delete?')">Delete</a>
+                             </td>
+
+                             <td>
+                                 <a asp-controller="Student" asp-action="StudentAddEdit" asp-route-StudentID="@row["StudentID"]" class="btn btn-primary">Edit</a>
+                             </td>
+                         </tr>
+                     }
+                 </tbody>
+             </table>                                  
+        </div>
+    </div>
+</section>
